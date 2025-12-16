@@ -1,3 +1,4 @@
+import "./style.css";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
@@ -17,11 +18,39 @@ window.addEventListener("mousemove", (event) => {
 // Canvas
 const canvas = document.querySelector("canvas.webgl");
 
-// Sizes
+// Sizes - Viewport Size
 const sizes = {
-  width: 800,
-  height: 600,
+  width: window.innerWidth,
+  height: window.innerHeight,
 };
+
+// Handling Rezising of the Screen
+window.addEventListener("resize", () => {
+  // Updating the size of the screen when resizing the window
+  sizes.width = window.innerWidth;
+  sizes.height = window.innerHeight;
+
+  // Updating the camera when resizing the screen
+  camera.aspect = sizes.width / sizes.height;
+  camera.updateProjectionMatrix();
+
+  // Updating the renderer when resizing the screen
+  renderer.setSize(sizes.width, sizes.height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+
+// Handling Fullscreen using Double Click
+window.addEventListener("dblclick", () => {
+  if (!document.fullscreenElement) {
+    // you can use console.log("message") to check if it works entering fullscreen
+    // console.log("Entering Fullscreen");
+    canvas.requestFullscreen();
+  } else {
+    // you can use console.log("message") to check if it works exiting fullscreen
+    // console.log("Exiting Fullscreen");
+    document.exitFullscreen();
+  }
+});
 
 // Scene
 const scene = new THREE.Scene();
@@ -61,6 +90,7 @@ const renderer = new THREE.WebGLRenderer({
   canvas: canvas,
 });
 renderer.setSize(sizes.width, sizes.height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
 // Animate
 const clock = new THREE.Clock();
